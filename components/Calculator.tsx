@@ -8,7 +8,8 @@ export function Calculator({ mode }: { mode: Mode }) {
     const x = Number(a), y = Number(b), z = Number(c);
     if (!a || !b || (mode === 'fuel' && !c) || !Number.isFinite(x+y+z)) return null;
     if (mode === 'mileage') return y > 0 ? `${(x / y).toFixed(2)} km/l` : null;
-    if (mode === 'fuel') return y > 0 && z > 0 ? `₹${((x / y) * z).toFixed(2)}` : null;\n    if (mode === 'consumption') return y > 0 ? `${(x / y).toFixed(2)} litres` : null;
+    if (mode === 'fuel') return y > 0 && z > 0 ? `₹${((x / y) * z).toFixed(2)}` : null;
+    if (mode === 'consumption') return y > 0 ? `${(x / y).toFixed(2)} litres` : null;
     if (x <= 0 || y <= 0 || z <= 0) return null;
     const r = y / 1200; const n = z * 12; const emi = x * r * Math.pow(1+r,n) / (Math.pow(1+r,n)-1);
     return Number.isFinite(emi) ? `₹${emi.toLocaleString('en-IN',{maximumFractionDigits:0})} / month` : null;
