@@ -44,3 +44,13 @@
 @keyframes bike-float{0%,100%{transform:rotateY(-17deg) rotateX(7deg) rotateZ(-3deg) translateY(5px)}50%{transform:rotateY(-13deg) rotateX(9deg) rotateZ(-2deg) translateY(-7px)}}
 @media(max-width:620px){.machine-stage{min-height:245px}.bike-3d{width:125%;transform:rotateY(-12deg) rotateX(6deg) rotateZ(-3deg)}.stage-orbit{width:250px;height:250px}.orbit-b{width:315px;height:315px}.machine-caption{bottom:7px}}
 @media(prefers-reduced-motion:reduce){.bike-3d{animation:none}}
+
+/* Live WebGL motorcycle viewer */
+.motorcycle-scene{position:absolute;inset:0;z-index:2;overflow:hidden;touch-action:pan-y}
+.motorcycle-scene canvas{display:block;width:100%;height:100%;outline:none}
+.scene-loading{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:600 8px 'Space Grotesk';letter-spacing:.2em;color:#89939b;pointer-events:none;white-space:nowrap;opacity:.7}
+.scene-loading span{color:var(--red)}
+.scene-fallback{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:700 22px 'Space Grotesk';letter-spacing:.1em;color:#f4f5f5;background:radial-gradient(ellipse,rgba(239,61,54,.15),transparent 60%)}
+.scene-fallback span{font-size:8px;color:#89939b;margin-top:8px}
+.machine-caption{z-index:4;pointer-events:none}
+@media(max-width:620px){.motorcycle-scene{inset:4px -8px 0}.scene-loading{font-size:7px}}
