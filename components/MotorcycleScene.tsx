@@ -8,7 +8,7 @@ const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(false);\n  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const root = host.current;
@@ -104,6 +104,6 @@ export default function MotorcycleScene() {
 
   return <div className="motorcycle-scene" ref={host} aria-label="Interactive 3D sport motorcycle">
     {failed && <div className="scene-fallback">THAT REDLINER <span>— BEYOND THE RIDE</span></div>}
-    <div className="scene-loading">LOADING THE MACHINE<span>...</span></div>
+    {!loaded && !failed && <div className="scene-loading">LOADING THE MACHINE<span>...</span></div>}
   </div>;
 }
