@@ -107,7 +107,6 @@ export default function MotorcycleScene() {
         camera.updateProjectionMatrix();
 
         setLoaded(true);
-      }
       },
       undefined,
       (error) => {
