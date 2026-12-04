@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-const MODEL_URL = '/models/motorcycle.glb';
+const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
@@ -61,7 +61,6 @@ export default function MotorcycleScene() {
     }, undefined, () => { if (alive) setFailed(true); });
 
     const resize = () => {
-      if (!root) return;
       const w = root.clientWidth || 1;
       const h = root.clientHeight || 1;
       camera.aspect = w / h;
@@ -81,7 +80,7 @@ export default function MotorcycleScene() {
       frame = requestAnimationFrame(animate);
       if (model) {
         model.rotation.y += ((-0.48 + pointer.x) - model.rotation.y) * 0.025;
-        model.rotation.x += ((pointer.y) - model.rotation.x) * 0.025;
+        model.rotation.x += (pointer.y - model.rotation.x) * 0.025;
       }
       renderer.render(scene, camera);
     };
