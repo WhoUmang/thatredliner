@@ -64,13 +64,20 @@ export default function MotorcycleScene() {
       (gltf) => {
         if (!alive) return;
         model = gltf.scene;
-        const box = new THREE.Box3().setFromObject(model);
-        const size = box.getSize(new THREE.Vector3());
-        const center = box.getCenter(new THREE.Vector3());
-        model.position.sub(center);
-        const scale = 3.4 / Math.max(size.x, size.y, size.z);
+        // Scale first, then calculate the bounds in the scaled coordinate space.
+        // This keeps the bike centred even when the source GLB uses a large world origin.
+        const sourceBounds = new THREE.Box3().setFromObject(model);
+        const sourceSize = sourceBounds.getSize(new THREE.Vector3());
+        const scale = 3.4 / Math.max(sourceSize.x, sourceSize.y, sourceSize.z);
         model.scale.setScalar(scale);
-        model.position.y -= box.min.y * scale;
+
+        const scaledBounds = new THREE.Box3().setFromObject(model);
+        const scaledCenter = scaledBounds.getCenter(new THREE.Vector3());
+        model.position.set(
+          -scaledCenter.x,
+          -scaledBounds.min.y,
+          -scaledCenter.z,
+        );
         model.rotation.y = -0.48;
         scene.add(model);
         setLoaded(true);
