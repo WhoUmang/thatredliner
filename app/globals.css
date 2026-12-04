@@ -54,3 +54,122 @@
 .scene-fallback span{font-size:8px;color:#89939b;margin-top:8px}
 .machine-caption{z-index:4;pointer-events:none}
 @media(max-width:620px){.motorcycle-scene{inset:4px -8px 0}.scene-loading{font-size:7px}}
+
+
+/* Final responsive hardening */
+html,body{max-width:100%;overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+.wrap{width:min(var(--max),calc(100% - clamp(28px,5vw,64px)))}
+.nav-wrap{min-width:0}
+.header nav a{white-space:nowrap}
+.hero-layout{grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr)}
+.hero-copy,.hero-art,.tools-copy,.tool-visual,.editorial-heading>*{min-width:0}
+.hero-art{min-height:clamp(340px,31vw,430px)}
+.machine-stage{min-height:clamp(250px,23vw,330px)}
+.motorcycle-scene{inset:0}
+.motorcycle-scene canvas{max-width:none}
+.scene-loading{z-index:5}
+.scene-fallback{z-index:5;padding:18px}
+.hero-copy h1{font-size:clamp(54px,7.1vw,100px);overflow-wrap:normal}
+.hero-proof{row-gap:9px}
+.ticker-track{width:max-content;min-width:100%;justify-content:flex-start}
+.ticker-track i{display:block;flex:0 0 5px;width:5px;height:5px;border-radius:50%;background:#671b19}
+.card-arrow,.read span,.text-link svg,.button svg,.tool-visual-foot svg{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.card-arrow svg,.read svg,.text-link svg,.button svg,.tool-visual-foot svg{width:14px;height:14px}
+.hero-actions .button{gap:8px}
+.category-card-refresh{min-width:0}
+.article-card-refresh h3,.category-card-refresh h3,.tool-card h3{overflow-wrap:anywhere}
+.calc-fields label,.calc-fields input{min-width:0}
+@media(max-width:1100px){
+  .nav-wrap{gap:18px}
+  .header nav{gap:14px}
+  .hero-layout{gap:26px}
+  .hero-art{padding:18px}
+  .editorial-heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .editorial-heading .text-link{grid-column:1/-1;justify-self:start}
+}
+@media(max-width:850px){
+  .nav-wrap{height:auto;min-height:72px;flex-wrap:wrap;gap:0;padding-top:12px;padding-bottom:10px}
+  .nav-wrap>.brand{min-height:46px}
+  .header nav{order:3;display:flex;width:100%;gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding:12px 0 3px}
+  .header nav::-webkit-scrollbar{display:none}
+  .header nav a{font-size:12px;flex:0 0 auto}
+  .nav-cta{margin-left:auto;display:inline-flex;padding:9px 12px}
+  .hero-layout{grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:20px;min-height:0}
+  .hero-copy h1{font-size:clamp(48px,6.8vw,68px)}
+  .hero-copy>p{font-size:14px}
+  .hero-art{min-height:330px}
+  .machine-stage{min-height:240px}
+  .art-topline,.art-bottom,.art-index{font-size:8px}
+  .hero-proof{font-size:7px;gap:8px}
+  .section-refresh,.editorial-section,.tools-feature{padding-top:66px;padding-bottom:66px}
+  .tools-feature-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:24px}
+  .promise-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+}
+@media(max-width:620px){
+  .wrap{width:calc(100% - 32px)}
+  .nav-wrap{min-height:0;padding-top:10px;padding-bottom:8px}
+  .brand{font-size:14px}
+  .brand-mark{width:35px;height:35px}
+  .brand small{font-size:7px}
+  .nav-cta{font-size:10px;padding:8px 9px}
+  .header nav{gap:20px;padding:11px 0 2px}
+  .header nav a{font-size:11px}
+  .hero-refresh{padding-top:42px}
+  .hero-layout{grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:25px}
+  .hero-copy h1{font-size:clamp(54px,14vw,78px);line-height:.92;margin:19px 0}
+  .hero-copy>p{font-size:14px;line-height:1.75;max-width:42rem}
+  .hero-actions{gap:9px;margin-top:22px}
+  .hero-actions .button{min-height:46px;padding:12px 14px;font-size:11px}
+  .hero-proof{margin-top:24px;gap:8px;font-size:7px;letter-spacing:.1em}
+  .hero-art{min-height:330px;padding:16px}
+  .machine-stage{min-height:250px}
+  .stage-orbit{width:min(74vw,270px);height:min(74vw,270px)}
+  .orbit-b{width:min(92vw,330px);height:min(92vw,330px)}
+  .machine-caption{left:2%;right:2%;bottom:8px;font-size:7px}
+  .art-topline,.art-bottom,.art-index{font-size:7px;letter-spacing:.12em}
+  .art-bottom b{font-size:19px}
+  .hero-bottom{gap:7px;padding:13px 0 15px;font-size:7px;letter-spacing:.12em}
+  .hero-bottom b{font-size:9px}
+  .ticker-track{padding:12px 16px;font-size:9px;gap:18px}
+  .section-refresh,.editorial-section,.tools-feature{padding:54px 0}
+  .section-head,.feature-inner{align-items:flex-start;flex-direction:column;gap:14px}
+  .section-refresh .section-head h2{font-size:clamp(32px,9vw,43px)}
+  .category-grid-refresh,.article-grid-refresh,.tool-grid{grid-template-columns:minmax(0,1fr);gap:11px}
+  .category-card-refresh{min-height:150px;padding:19px}
+  .category-card-refresh h3{font-size:23px;margin:25px 0 7px}
+  .article-card-refresh{min-height:220px;padding:20px}
+  .article-card-refresh h3{font-size:21px;margin:22px 0 10px}
+  .editorial-heading{grid-template-columns:minmax(0,1fr);gap:16px}
+  .editorial-heading h2,.tools-copy h2{font-size:clamp(35px,10vw,43px)}
+  .tools-feature-inner,.promise-inner{grid-template-columns:minmax(0,1fr);gap:26px}
+  .tool-visual{min-height:255px;padding:18px}
+  .tool-stat{margin-top:30px}
+  .tool-lines{right:20px;opacity:.75}
+  .tool-visual-foot{left:18px;right:18px;bottom:17px}
+  .promise-section{padding:54px 0}
+  .promise-inner h2{font-size:clamp(32px,9vw,40px)}
+  .footer{padding-top:42px}
+  .footer-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+  .footer-bottom{margin-top:28px;gap:10px;flex-direction:column}
+  .page-hero{padding:44px 0 32px}
+  .page-hero h1{font-size:clamp(36px,10vw,52px);overflow-wrap:anywhere}
+  .content{padding:32px 0 60px}
+  .calculator{padding:17px}
+  .calc-fields{grid-template-columns:minmax(0,1fr);gap:12px}
+  .calc-result strong{font-size:24px}
+}
+@media(max-width:360px){
+  .brand{font-size:12px;gap:7px}
+  .brand-mark{width:32px;height:32px}
+  .nav-cta{font-size:9px;padding:7px}
+  .hero-copy h1{font-size:52px}
+  .hero-art{min-height:300px;padding:13px}
+  .machine-stage{min-height:225px}
+  .hero-proof{font-size:6px}
+  .hero-actions{flex-direction:column;align-items:stretch}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
