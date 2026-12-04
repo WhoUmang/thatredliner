@@ -63,24 +63,45 @@ export default function MotorcycleScene() {
       MODEL_URL,
       (gltf) => {
         if (!alive) return;
-        model = gltf.scene;
-        // Scale first, then calculate the bounds in the scaled coordinate space.
-        // This keeps the bike centred even when the source GLB uses a large world origin.
-        const sourceBounds = new THREE.Box3().setFromObject(model);
-        const sourceSize = sourceBounds.getSize(new THREE.Vector3());
-        const scale = 3.4 / Math.max(sourceSize.x, sourceSize.y, sourceSize.z);
-        model.scale.setScalar(scale);
 
-        const scaledBounds = new THREE.Box3().setFromObject(model);
-        const scaledCenter = scaledBounds.getCenter(new THREE.Vector3());
-        model.position.set(
-          -scaledCenter.x,
-          -scaledBounds.min.y,
-          -scaledCenter.z,
+        // Keep source transforms intact, but normalize the complete model as one unit.
+        const machine = new THREE.Group();
+        model = machine;
+        machine.add(gltf.scene);
+
+        const initialBounds = new THREE.Box3().setFromObject(machine);
+        const initialSize = initialBounds.getSize(new THREE.Vector3());
+        const maxDimension = Math.max(initialSize.x, initialSize.y, initialSize.z);
+        if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
+          throw new Error('The motorcycle model has invalid dimensions.');
+        }
+
+        machine.scale.setScalar(3.0 / maxDimension);
+        const normalizedBounds = new THREE.Box3().setFromObject(machine);
+        const normalizedCenter = normalizedBounds.getCenter(new THREE.Vector3());
+        machine.position.set(-normalizedCenter.x, -normalizedBounds.min.y, -normalizedCenter.z);
+        machine.rotation.y = -0.48;
+        scene.add(machine);
+
+        // Fit the camera to the actual model bounds, with extra breathing room.
+        const fittedBounds = new THREE.Box3().setFromObject(machine);
+        const sphere = fittedBounds.getBoundingSphere(new THREE.Sphere());
+        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+        const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
+        const limitingFov = Math.min(verticalFov, horizontalFov);
+        const distance = (sphere.radius / Math.sin(limitingFov / 2)) * 1.45;
+        camera.position.set(
+          sphere.center.x + distance * 0.72,
+          sphere.center.y + distance * 0.28,
+          sphere.center.z + distance,
         );
-        model.rotation.y = -0.48;
-        scene.add(model);
+        camera.near = Math.max(0.01, distance / 100);
+        camera.far = distance * 20;
+        camera.lookAt(sphere.center);
+        camera.updateProjectionMatrix();
+
         setLoaded(true);
+      }
       },
       undefined,
       (error) => {
@@ -95,6 +116,15 @@ export default function MotorcycleScene() {
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
+      if (model) {
+        const bounds = new THREE.Box3().setFromObject(model);
+        const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+        const vFov = THREE.MathUtils.degToRad(camera.fov);
+        const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+        const distance = (sphere.radius / Math.sin(Math.min(vFov, hFov) / 2)) * 1.45;
+        camera.position.set(sphere.center.x + distance * 0.72, sphere.center.y + distance * 0.28, sphere.center.z + distance);
+        camera.lookAt(sphere.center);
+      }
     };
     const observer = new ResizeObserver(resize);
     observer.observe(root);
