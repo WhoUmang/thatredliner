@@ -8,7 +8,8 @@ const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
-  const [failed, setFailed] = useState(false);\n  const [loaded, setLoaded] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const root = host.current;
@@ -56,6 +57,7 @@ export default function MotorcycleScene() {
       model.position.y -= box.min.y * scale;
       model.rotation.y = -0.48;
       scene.add(model);
+      setLoaded(true);
     }, undefined, () => { if (alive) setFailed(true); });
 
     const resize = () => {
