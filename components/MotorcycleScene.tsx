@@ -3,8 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 
 const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
+const THREE_VERSION = '0.180.0';
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
@@ -39,26 +42,45 @@ export default function MotorcycleScene() {
     rim.position.set(2, 2, -3);
     scene.add(rim);
 
-    const floor = new THREE.Mesh(new THREE.CircleGeometry(2.8, 64), new THREE.MeshBasicMaterial({ color: 0x17191d, transparent: true, opacity: 0.52 }));
+    const floor = new THREE.Mesh(
+      new THREE.CircleGeometry(2.8, 64),
+      new THREE.MeshBasicMaterial({ color: 0x17191d, transparent: true, opacity: 0.52 }),
+    );
     floor.rotation.x = -Math.PI / 2;
     floor.position.y = -0.03;
     scene.add(floor);
 
-    const loader = new GLTFLoader();
-    loader.load(MODEL_URL, (gltf) => {
-      if (!alive) return;
-      model = gltf.scene;
-      const box = new THREE.Box3().setFromObject(model);
-      const size = box.getSize(new THREE.Vector3());
-      const center = box.getCenter(new THREE.Vector3());
-      model.position.sub(center);
-      const scale = 3.4 / Math.max(size.x, size.y, size.z);
-      model.scale.setScalar(scale);
-      model.position.y -= box.min.y * scale;
-      model.rotation.y = -0.48;
-      scene.add(model);
-      setLoaded(true);
-    }, undefined, () => { if (alive) setFailed(true); });
+    // Tevy GLBs use Meshopt-compressed geometry and KTX2 textures.
+    // Both decoders must be registered for GLTFLoader to render the model.
+    const ktx2 = new KTX2Loader()
+      .setTranscoderPath(`https://cdn.jsdelivr.net/npm/three@${THREE_VERSION}/examples/jsm/libs/basis/`)
+      .detectSupport(renderer);
+    const loader = new GLTFLoader()
+      .setKTX2Loader(ktx2)
+      .setMeshoptDecoder(MeshoptDecoder);
+
+    loader.load(
+      MODEL_URL,
+      (gltf) => {
+        if (!alive) return;
+        model = gltf.scene;
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        model.position.sub(center);
+        const scale = 3.4 / Math.max(size.x, size.y, size.z);
+        model.scale.setScalar(scale);
+        model.position.y -= box.min.y * scale;
+        model.rotation.y = -0.48;
+        scene.add(model);
+        setLoaded(true);
+      },
+      undefined,
+      (error) => {
+        console.error('That Redliner 3D model failed to load:', error);
+        if (alive) setFailed(true);
+      },
+    );
 
     const resize = () => {
       const w = root.clientWidth || 1;
@@ -91,6 +113,7 @@ export default function MotorcycleScene() {
       cancelAnimationFrame(frame);
       observer.disconnect();
       root.removeEventListener('pointermove', move);
+      ktx2.dispose();
       scene.traverse((object) => {
         if (object instanceof THREE.Mesh) {
           object.geometry.dispose();
@@ -103,8 +126,10 @@ export default function MotorcycleScene() {
     };
   }, []);
 
-  return <div className="motorcycle-scene" ref={host} aria-label="Interactive 3D sport motorcycle">
-    {failed && <div className="scene-fallback">THAT REDLINER <span>— BEYOND THE RIDE</span></div>}
-    {!loaded && !failed && <div className="scene-loading">LOADING THE MACHINE<span>...</span></div>}
-  </div>;
+  return (
+    <div className="motorcycle-scene" ref={host} aria-label="Interactive 3D sport motorcycle">
+      {failed && <div className="scene-fallback">THAT REDLINER <span>— BEYOND THE RIDE</span></div>}
+      {!loaded && !failed && <div className="scene-loading">LOADING THE MACHINE<span>...</span></div>}
+    </div>
+  );
 }
