@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
-const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
+const MODEL_URL = '/models/motorcycle.glb';
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
