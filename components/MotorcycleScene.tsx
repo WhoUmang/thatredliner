@@ -8,6 +8,7 @@ import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.j
 
 const MODEL_URL = 'https://tevy.dev/models/sport-motorcycle/v1/lod1.glb';
 const THREE_VERSION = '0.180.0';
+const CAMERA_FILL = 1.12;
 
 export default function MotorcycleScene() {
   const host = useRef<HTMLDivElement>(null);
@@ -22,10 +23,9 @@ export default function MotorcycleScene() {
     let model: THREE.Group | null = null;
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
-    camera.position.set(3.2, 1.9, 4.5);
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
-    renderer.setSize(root.clientWidth, root.clientHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(root.clientWidth || 1, root.clientHeight || 1);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.25;
@@ -50,8 +50,6 @@ export default function MotorcycleScene() {
     floor.position.y = -0.03;
     scene.add(floor);
 
-    // Tevy GLBs use Meshopt-compressed geometry and KTX2 textures.
-    // Both decoders must be registered for GLTFLoader to render the model.
     const ktx2 = new KTX2Loader()
       .setTranscoderPath(`https://cdn.jsdelivr.net/npm/three@${THREE_VERSION}/examples/jsm/libs/basis/`)
       .detectSupport(renderer);
@@ -59,53 +57,45 @@ export default function MotorcycleScene() {
       .setKTX2Loader(ktx2)
       .setMeshoptDecoder(MeshoptDecoder);
 
+    const fitCamera = () => {
+      if (!model) return;
+      const bounds = new THREE.Box3().setFromObject(model);
+      const sphere = bounds.getBoundingSphere(new THREE.Sphere());
+      const vFov = THREE.MathUtils.degToRad(camera.fov);
+      const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
+      const distance = (sphere.radius / Math.sin(Math.min(vFov, hFov) / 2)) * CAMERA_FILL;
+      camera.position.set(
+        sphere.center.x + distance * 0.62,
+        sphere.center.y + distance * 0.23,
+        sphere.center.z + distance * 0.86,
+      );
+      camera.near = Math.max(0.01, distance / 100);
+      camera.far = distance * 20;
+      camera.lookAt(sphere.center);
+      camera.updateProjectionMatrix();
+    };
+
     loader.load(
       MODEL_URL,
       (gltf) => {
         if (!alive) return;
-
-        // Keep source transforms intact, but normalize the complete model as one unit.
         const machine = new THREE.Group();
         model = machine;
         machine.add(gltf.scene);
-
         const initialBounds = new THREE.Box3().setFromObject(machine);
         const initialSize = initialBounds.getSize(new THREE.Vector3());
         const maxDimension = Math.max(initialSize.x, initialSize.y, initialSize.z);
         if (!Number.isFinite(maxDimension) || maxDimension <= 0) {
-          throw new Error('The motorcycle model has invalid dimensions.');
+          setFailed(true);
+          return;
         }
-
         machine.scale.setScalar(3.0 / maxDimension);
         machine.rotation.y = -0.48;
-
-        // Recalculate bounds after rotation, then centre the rotated model itself.
         const rotatedBounds = new THREE.Box3().setFromObject(machine);
-        const rotatedCenter = rotatedBounds.getCenter(new THREE.Vector3());
-        machine.position.set(
-          -rotatedCenter.x,
-          -rotatedBounds.min.y,
-          -rotatedCenter.z,
-        );
+        const center = rotatedBounds.getCenter(new THREE.Vector3());
+        machine.position.set(-center.x, -rotatedBounds.min.y, -center.z);
         scene.add(machine);
-
-        // Fit the camera to the actual model bounds, with extra breathing room.
-        const fittedBounds = new THREE.Box3().setFromObject(machine);
-        const sphere = fittedBounds.getBoundingSphere(new THREE.Sphere());
-        const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-        const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
-        const limitingFov = Math.min(verticalFov, horizontalFov);
-        const distance = (sphere.radius / Math.sin(limitingFov / 2)) * 1.45;
-        camera.position.set(
-          sphere.center.x + distance * 0.72,
-          sphere.center.y + distance * 0.28,
-          sphere.center.z + distance,
-        );
-        camera.near = Math.max(0.01, distance / 100);
-        camera.far = distance * 20;
-        camera.lookAt(sphere.center);
-        camera.updateProjectionMatrix();
-
+        fitCamera();
         setLoaded(true);
       },
       undefined,
@@ -116,28 +106,19 @@ export default function MotorcycleScene() {
     );
 
     const resize = () => {
-      const w = root.clientWidth || 1;
-      const h = root.clientHeight || 1;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      if (model) {
-        const bounds = new THREE.Box3().setFromObject(model);
-        const sphere = bounds.getBoundingSphere(new THREE.Sphere());
-        const vFov = THREE.MathUtils.degToRad(camera.fov);
-        const hFov = 2 * Math.atan(Math.tan(vFov / 2) * camera.aspect);
-        const distance = (sphere.radius / Math.sin(Math.min(vFov, hFov) / 2)) * 1.45;
-        camera.position.set(sphere.center.x + distance * 0.72, sphere.center.y + distance * 0.28, sphere.center.z + distance);
-        camera.lookAt(sphere.center);
-      }
+      const width = root.clientWidth || 1;
+      const height = root.clientHeight || 1;
+      camera.aspect = width / height;
+      renderer.setSize(width, height);
+      fitCamera();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(root);
     const pointer = { x: 0, y: 0 };
     const move = (event: PointerEvent) => {
       const rect = root.getBoundingClientRect();
-      pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 0.32;
-      pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 0.12;
+      pointer.x = ((event.clientX - rect.left) / rect.width - 0.5) * 0.24;
+      pointer.y = ((event.clientY - rect.top) / rect.height - 0.5) * 0.08;
     };
     root.addEventListener('pointermove', move);
     const animate = () => {
