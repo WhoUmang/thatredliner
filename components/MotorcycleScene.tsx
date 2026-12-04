@@ -77,10 +77,16 @@ export default function MotorcycleScene() {
         }
 
         machine.scale.setScalar(3.0 / maxDimension);
-        const normalizedBounds = new THREE.Box3().setFromObject(machine);
-        const normalizedCenter = normalizedBounds.getCenter(new THREE.Vector3());
-        machine.position.set(-normalizedCenter.x, -normalizedBounds.min.y, -normalizedCenter.z);
         machine.rotation.y = -0.48;
+
+        // Recalculate bounds after rotation, then centre the rotated model itself.
+        const rotatedBounds = new THREE.Box3().setFromObject(machine);
+        const rotatedCenter = rotatedBounds.getCenter(new THREE.Vector3());
+        machine.position.set(
+          -rotatedCenter.x,
+          -rotatedBounds.min.y,
+          -rotatedCenter.z,
+        );
         scene.add(machine);
 
         // Fit the camera to the actual model bounds, with extra breathing room.
