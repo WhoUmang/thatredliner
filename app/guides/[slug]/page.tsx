@@ -41,6 +41,10 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!guide) notFound();
 
   const pageUrl = `${siteUrl}/guides/${guide.slug}/`;
+  const relatedGuides = guides
+    .filter((item) => item.slug !== guide.slug)
+    .sort((a, b) => Number(b.category === guide.category) - Number(a.category === guide.category))
+    .slice(0, 3);
   const articleSchema = {
     '@context': 'https://schema.org',
     '@type': 'Article',
@@ -78,6 +82,17 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       </section>)}
       <div className="notice">Editorial note: this is general information, not model-specific repair instruction. Verify current prices and technical details with the vehicle manufacturer or an authorised professional.</div>
       <p><Link href="/tools/">Try our free vehicle calculators →</Link></p>
+      <section className="related-guides" aria-labelledby="related-guides-heading">
+        <h2 id="related-guides-heading">Keep exploring</h2>
+        <div className="article-grid">
+          {relatedGuides.map((item) => <article className="article-card" key={item.slug}>
+            <span className="tag">{item.category}</span>
+            <h3>{item.title}</h3>
+            <p>{item.description}</p>
+            <Link className="read" href={`/guides/${item.slug}/`}>Read the guide ↗</Link>
+          </article>)}
+        </div>
+      </section>
     </article>
   </>;
 }
