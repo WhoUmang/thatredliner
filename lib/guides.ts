@@ -39,4 +39,33 @@ export const guides = [
       { heading: 'Estimate total ownership cost', paragraphs: ['Include purchase price, financing, fuel or electricity, insurance, scheduled service, tyres and likely wear items. Keep assumptions visible so you can update them later.', 'Choose the vehicle that best fits your needs and budget, not simply the one that wins the specification sheet.'] }
     ]
   }
+,
+  {
+    slug: 'how-to-check-bike-mileage',
+    category: 'OWNERSHIP',
+    title: 'How to check your bike mileage in real-world conditions',
+    description: 'A practical, repeatable method to measure motorcycle fuel efficiency instead of relying on a single ride or dashboard estimate.',
+    intro: 'Your motorcycle’s actual fuel efficiency depends on traffic, route, speed, load, maintenance and riding conditions. A repeatable measurement over multiple refills gives you a more useful baseline than a one-off estimate.',
+    sections: [
+      { heading: 'Use the same measurement method', paragraphs: ['For a practical tank-to-tank estimate, fill the tank to the same level using a consistent method, reset the trip meter, and ride as you normally would.', 'At the next fill, record the litres added and the distance travelled since the previous fill. Divide the distance in kilometres by the litres added to estimate kilometres per litre.'] },
+      { heading: 'Measure across more than one refill', paragraphs: ['One tank can be affected by traffic, route changes, fuel-pump cut-off and how the tank was filled. Repeat the process over several refills and compare the results rather than treating one reading as definitive.', 'Keep a simple log of date, odometer or trip distance, litres filled and fuel price. Note unusual conditions such as a long highway ride or heavy traffic.'] },
+      { heading: 'Keep the comparison fair', paragraphs: ['Try to compare similar routes and riding patterns. Changes in passenger or luggage load, tyre pressure, traffic, weather and riding style can affect the result.', 'Use the tyre pressure and maintenance schedule specified in your owner’s manual. Do not change safe riding behaviour just to chase a higher mileage number.'] },
+      { heading: 'Understand what the number can and cannot tell you', paragraphs: ['A measured figure is an estimate of your use under those conditions, not a guaranteed mileage figure for every ride. Dashboard estimates can also differ from tank-to-tank calculations.', 'If fuel efficiency changes suddenly or is accompanied by poor running, leaks, warning lights or unusual noises, have the motorcycle checked by a qualified technician rather than assuming riding style is the only cause.'] },
+      { heading: 'Turn the result into a running-cost estimate', paragraphs: ['Once you have a reasonable average in kilometres per litre, divide your local fuel price by that figure to estimate fuel cost per kilometre. Multiply by your expected monthly distance for a rough monthly fuel budget.', 'Try the That Redliner bike mileage and fuel cost calculators to work through your own figures. Prices and consumption vary, so update your inputs when conditions change.'] }
+    ]
+  },
+  {
+    slug: 'used-bike-inspection-checklist',
+    category: 'BUYING GUIDE',
+    title: 'Used bike inspection checklist: what to check before buying',
+    description: 'A practical checklist for checking a pre-owned motorcycle’s documents, condition, service history and test-ride behaviour before purchase.',
+    intro: 'A used motorcycle can be good value, but the condition and paperwork matter more than a shiny finish. Use this checklist to organise your inspection and arrange an independent mechanic’s review before you commit.',
+    sections: [
+      { heading: 'Verify the paperwork first', paragraphs: ['Match the registration certificate details with the motorcycle and the seller. Check the registered owner, chassis and engine identifiers, insurance status, pollution certificate where applicable, and any loan or hypothecation entry.', 'Confirm the transfer process and required documents through the relevant transport authority. Do not rely on verbal assurances about ownership, pending challans or finance clearance.'] },
+      { heading: 'Review service and ownership history', paragraphs: ['Ask for service invoices, repair records, insurance claims information and details of parts replaced. Check whether the odometer reading is consistent with the available records and the motorcycle’s visible wear.', 'Ask why the motorcycle is being sold and how it has been used. Treat incomplete history as uncertainty to investigate, not proof of a problem or proof of good condition.'] },
+      { heading: 'Inspect visible condition carefully', paragraphs: ['Look for tyre cuts, uneven wear, damaged wheels, fluid leaks, corrosion, loose bodywork, damaged controls and signs of poor repairs. Check that lights, indicators, horn, switches and instruments work.', 'Look closely for inconsistent paint, panel gaps or damage around the frame and steering area. A visual inspection cannot confirm structural condition, so get an experienced mechanic to assess anything concerning.'] },
+      { heading: 'Arrange a safe test ride and mechanical check', paragraphs: ['Only test ride with the owner’s permission, valid documents and appropriate protective gear. Check for unusual vibration, abnormal braking, steering pull, clutch or gear problems, overheating and warning lights.', 'Do not ride a motorcycle that appears unsafe. Ask a qualified mechanic to inspect the engine, transmission, suspension, brakes, frame, electrical system and signs of accident repair before finalising the deal.'] },
+      { heading: 'Calculate the real purchase cost', paragraphs: ['Compare the asking price with similar motorcycles of the same model year and variant, while accounting for condition, location, kilometres and service history. Budget for immediate repairs, tyres, insurance, transfer costs and overdue maintenance.', 'Put the agreed price, included accessories, payment terms and handover documents in writing. Avoid paying a large advance before ownership and document checks are complete.'] }
+    ]
+  }
 ];
